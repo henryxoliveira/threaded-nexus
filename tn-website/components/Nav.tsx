@@ -14,7 +14,7 @@ export function Nav() {
         <a href="#" className="flex items-center gap-3 text-ink">
           <Logo className="h-8 w-8 shrink-0" />
           <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-            <span className="text-ink">●</span> Threaded Nexus
+            Threaded Nexus
           </span>
         </a>
 

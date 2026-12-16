@@ -28,17 +28,14 @@ function ArchitectureDiagram() {
 
 const steps = [
   {
-    index: "001",
     title: "Capture",
     body: "Text the agent a screenshot of an email or the transcript of a call. Connectors pull in the rest from Gmail, Calendar, LinkedIn, iMessage, Telegram, Discord, and WhatsApp. Everything ingested is stored append-only and treated as untrusted data.",
   },
   {
-    index: "002",
     title: "Thread",
     body: "A worker normalizes each interaction into a common schema. A local model then builds one thread per person and per role, summarizes it, and surfaces follow-ups.",
   },
   {
-    index: "003",
     title: "Approve",
     body: "Proposed actions, such as a follow-up email, wait in an approval queue. Nothing runs until you approve, edit, or reject it, and each decision becomes training data for the agent.",
   },
@@ -49,11 +46,8 @@ export function HowItWorks() {
     <section id="how-it-works" className="mx-auto max-w-[1280px] px-9 pb-20">
       <div className="mb-6 flex items-baseline justify-between border-b border-rule pb-3.5">
         <h2 className="font-mono text-sm font-medium uppercase tracking-[0.18em]">
-          {"// How it works"}
+          How it works
         </h2>
-        <span className="font-mono text-[11px] tracking-[0.14em] text-ink-soft">
-          planned design
-        </span>
       </div>
 
       <ArchitectureDiagram />
@@ -61,11 +55,11 @@ export function HowItWorks() {
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {steps.map((step) => (
           <div
-            key={step.index}
+            key={step.title}
             className="border border-line bg-panel p-7"
           >
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-              {step.index} — {step.title}
+              {step.title}
             </span>
             <p className="mt-4 text-base leading-normal text-ink-soft">
               {step.body}

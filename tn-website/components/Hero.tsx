@@ -5,10 +5,6 @@ export function Hero() {
     <section className="mx-auto max-w-[1280px] px-9 pt-16 pb-20">
       <div className="grid items-center gap-12 border border-line bg-panel p-9 md:grid-cols-2 md:gap-12 md:p-14">
         <div className="relative flex aspect-square items-center justify-center">
-          <div
-            className="pointer-events-none absolute inset-0 border border-dashed"
-            style={{ borderColor: "rgba(17, 17, 17, 0.06)" }}
-          />
           <Logo className="h-[78%] w-[78%] text-ink" />
         </div>
 
