@@ -1,0 +1,11 @@
+# Local-only planning notes
+ROADMAP.md
+
+# Secrets and local environment
+.env*
+*.pem
+
+# Tooling and OS
+.vercel/
+node_modules/
+.DS_Store
