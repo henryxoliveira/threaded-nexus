@@ -24,9 +24,6 @@ export function Hero() {
             Storage and inference stay on your hardware, and nothing runs
             without your approval.
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-            <span className="text-ink">●</span> Open source · design phase
-          </p>
         </div>
       </div>
     </section>
