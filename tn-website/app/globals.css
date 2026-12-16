@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --bone: #f4f1ea;
+  --panel: #ffffff;
+  --ink: #111111;
+  --ink-soft: #4a4a4a;
+  --sand: #e6dfd0;
+  --ember: #d97757;
+  --line: rgba(17, 17, 17, 0.12);
+  --rule: rgba(17, 17, 17, 0.08);
+}
+
+@theme inline {
+  --color-bone: var(--bone);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sand: var(--sand);
+  --color-ember: var(--ember);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
