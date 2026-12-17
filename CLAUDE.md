@@ -6,8 +6,9 @@ The vision, principles, planned architecture, and open questions live in the REA
 
 ## Where the project stands
 
-- Design phase. There is no agent code yet. No language, framework, package manager, or directory layout has been chosen for the agent, so it has no build, test, or run commands. Add them to this file when they exist.
-- The only code is the landing page in `tn-website/` (see below). Its stack is not a decision about the agent's stack.
+- Early scaffolding. Each agent folder holds a small tested skeleton (see "Agent code" below). Nothing connects to a real channel, a database, or a model yet, and there is no process to run.
+- The top-level folders are decided (see "Repository layout" in the README). Add subfolders only when there is code to put in them.
+- The landing page in `tn-website/` is a separate npm project (see below). The root `package.json` does not cover it.
 - The plan is a work in progress and the owner revises it as they go. Treat "Planned architecture" in the README as current intent, not a spec. If a request conflicts with it, follow the request and update the README.
 - Items under "Open questions" are undecided. Do not pick an answer silently while implementing something else. Raise the question, give a recommendation, and record the decision in the README once the owner makes it.
 - When a decision is made or the plan changes, update the README in the same change. Keep this file for working rules only.
@@ -20,6 +21,34 @@ A self-contained Next.js 16 app (React 19, Tailwind 4, TypeScript) that introduc
 - `npm run dev` serves on http://localhost:1000. `npm run build` and `npm run lint` are the checks to run before finishing a change. There are no tests.
 - `scripts/generate-logo.mjs` generates the logo SVGs in `public/`. Change the script and re-run it instead of editing those files by hand.
 - The page copy describes the project to the public, so it must not contradict the README. When the plan in the README changes, check the copy in `components/`.
+
+## Agent code
+
+TypeScript that Node runs directly by stripping the types. There is no build step and no bundler. Run commands from the repo root.
+
+- `npm run check` type-checks and runs every test. Run it before finishing a change. `npm test` and `npm run typecheck` run each half.
+- Tests sit beside the code as `*.test.ts` and use Node's built-in `node:test` and `node:assert/strict`. Do not add a test framework.
+- Imports between files use relative paths ending in `.ts`. Use `import type` for types.
+- Only syntax that can be erased is allowed: no `enum`, no `namespace`, no constructor parameter properties. Use `#private` fields and union types.
+- There are no runtime dependencies yet. Adding one is a decision to raise with the owner, and a client that can act on the outside world may only be added for `gateway/`.
+- `boundaries.test.ts` enforces the import rules in the next section. If the rules change, change its `mayImport` table in the same commit.
+- `store/migrations/` holds plain SQL, numbered in order. Never edit a migration that has been applied; add a new file.
+- `gateway/memory-store.ts` is the only `GatewayStore` so far. The Postgres-backed one is not written.
+- `deploy/compose.yaml` starts a local Postgres and applies the migrations when its data volume is first created.
+
+## What each folder may do
+
+Each top-level folder is a trust boundary. Keep code in the folder whose permissions it needs, and do not import across these lines.
+
+- `connectors/`: read from one channel and write raw records to the store. No model calls, no outbound actions, no writes back to the channel.
+- `store/`: schema, migrations, and database roles. Depends on nothing else in the repo.
+- `pipeline/`: reads the store, writes derived records and proposed actions. Holds no outbound credentials and needs no network access beyond the database and the local model.
+- `gateway/`: the only place outbound credentials and clients (send, post, submit, create) may exist. Runs a proposed action only after approval.
+- `agent/`: talks to the owner. Anything it wants done goes through `gateway/` as a proposal.
+- `evals/`: invented fixtures only. Real labelled examples stay outside the repo.
+- `deploy/`: no secrets. Configuration that needs a secret reads it from the environment.
+
+If code seems to belong in two folders, or a shared folder is needed, raise it with the owner before adding one.
 
 ## Rules when writing code here
 

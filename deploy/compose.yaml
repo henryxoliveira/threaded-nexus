@@ -1,0 +1,30 @@
+# Local Postgres for development. Start it with:
+#   cp deploy/.env.example deploy/.env    (then set a password)
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d
+#
+# The files in store/migrations run once, when the data volume is first created.
+
+name: threaded-nexus
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nexus
+      POSTGRES_USER: nexus_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    ports:
+      # Reachable from this machine only.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ../store/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus_admin -d nexus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

@@ -6,16 +6,36 @@ I text it a screenshot of a networking email or the transcript of a call, and it
 
 The CRM is the use case. The real project is learning how to build trustworthy agents that run entirely locally, with no cloud dependency and no sensitive communications leaving my machine.
 
-> **Status: design phase.** There is no agent code yet. The only code in the repo is the [landing page](#repository-layout). This document is the vision, and I revise the plan as I go. Anything under [Planned architecture](#planned-architecture) is current intent, not a commitment.
+> **Status: early scaffolding.** Each folder holds a small, tested skeleton of its part of the design. Nothing connects to a real channel, a database, or a model yet, so there is no agent to run. This document is the vision, and I revise the plan as I go. Anything under [Planned architecture](#planned-architecture) is current intent, not a commitment.
 
 ## Repository layout
 
-Everything for the project lives in this one repository.
+Everything for the project lives in this one repository. There is one folder per stage of the [planned architecture](#planned-architecture), so where a piece of code lives says what it is allowed to do.
 
 | Path | What it is |
 |---|---|
-| `README.md` | The vision, principles, and planned architecture |
-| `tn-website/` | The landing page at [threadednexus.com](https://www.threadednexus.com), a Next.js app deployed on Vercel |
+| `connectors/` | Pull interactions from each channel into the store. Read-only. One subfolder per channel, added as each is built. |
+| `store/` | Schema, migrations, and database roles for the append-only Postgres store. |
+| `pipeline/` | The normalization worker and the local-model steps that summarize threads, surface follow-ups, and propose actions. |
+| `gateway/` | The Tool Gateway and approval queue. The only code that may cause a side effect. |
+| `agent/` | The chat interface: takes what I text it, replies, and asks me for approvals. |
+| `evals/` | Test cases and scoring for the model steps, using invented data only. |
+| `deploy/` | What runs it all on the home server: service definitions, network rules, backups. |
+| `tn-website/` | The landing page at [threadednexus.com](https://www.threadednexus.com), a Next.js app deployed on Vercel. |
+
+The agent code is TypeScript that Node runs directly, with no build step. To type-check it and run its tests (Node 24 or later):
+
+```sh
+npm install
+npm run check
+```
+
+To start a local Postgres with the schema applied (needs Docker):
+
+```sh
+cp deploy/.env.example deploy/.env   # then set a password in it
+docker compose -f deploy/compose.yaml --env-file deploy/.env up -d
+```
 
 To run the landing page locally:
 
@@ -82,4 +102,4 @@ The agent runtime that ties this together is likely [OpenClaw](https://github.co
 - **iMessage.** Its data lives on a Mac. If the home server is not a Mac, that connector needs a different home.
 - **LinkedIn.** There is no official API for messages, so this connector may have to work from data exports.
 - **Local model and hardware.** Which model, on what hardware, and what reads the screenshots (OCR or a vision model)?
-- **Language and stack.** BullMQ points to Node/TypeScript, but nothing is fixed.
+- **Stack.** The scaffolding is TypeScript on Node, with plain SQL migrations. Still open: the job queue (BullMQ on Redis, or a queue inside Postgres), the Postgres client, and the local model server.

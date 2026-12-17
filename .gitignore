@@ -3,6 +3,7 @@ ROADMAP.md
 
 # Secrets and local environment
 .env*
+!.env.example
 *.pem
 
 # Tooling and OS

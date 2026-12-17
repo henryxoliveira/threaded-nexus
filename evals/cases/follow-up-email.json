@@ -1,0 +1,9 @@
+{
+  "name": "follow-up email after a coffee chat",
+  "input": "From: Dana Kim <dana@example.com>\nSubject: Great meeting you\n\nHi, it was great to talk on Thursday. Example Robotics opens its summer internship applications in January. Send me your resume by January 8 and I will pass it to the hiring team.\n\nDana",
+  "expected": {
+    "personName": "Dana Kim",
+    "organization": "Example Robotics",
+    "followUpOn": "2027-01-08"
+  }
+}
