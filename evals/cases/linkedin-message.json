@@ -1,0 +1,11 @@
+{
+  "name": "recruiter message with an application deadline",
+  "input": "Marcus Oyelaran\nUniversity Recruiter at Harborline Systems\n\nHi Sam, thanks for connecting after the careers fair. Our software engineering internship is open now and applications close on February 12. If you apply, send me a note here and I will make sure your application gets a look.",
+  "receivedOn": "2026-12-18",
+  "ownerName": "Sam Rivera",
+  "expected": {
+    "personName": "Marcus Oyelaran",
+    "organization": "Harborline Systems",
+    "followUpOn": "2027-02-12"
+  }
+}

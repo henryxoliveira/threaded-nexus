@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="760" viewBox="0 0 720 760" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="760" fill="#ffffff"/>
+  <rect width="720" height="96" fill="#f4f5f7"/>
+  <circle cx="60" cy="48" r="26" fill="#7a8ba6"/>
+  <text x="60" y="56" font-size="22" fill="#ffffff" text-anchor="middle">JE</text>
+  <text x="104" y="44" font-size="24" font-weight="bold" fill="#111111">Jordan Ellis</text>
+  <text x="104" y="72" font-size="17" fill="#667085">Engineering Manager at Meridian Health</text>
+
+  <text x="360" y="136" font-size="15" fill="#98a2b3" text-anchor="middle">Friday, December 18</text>
+
+  <rect x="32" y="160" width="470" height="92" rx="20" fill="#eceef2"/>
+  <text x="54" y="194" font-size="19" fill="#111111">Hi Sam, good to meet you at the meetup.</text>
+  <text x="54" y="222" font-size="19" fill="#111111">Are you still looking for a summer internship?</text>
+
+  <rect x="278" y="276" width="410" height="92" rx="20" fill="#2563eb"/>
+  <text x="300" y="310" font-size="19" fill="#ffffff">Yes, very much. I would love to hear</text>
+  <text x="300" y="338" font-size="19" fill="#ffffff">about the platform team.</text>
+
+  <rect x="32" y="392" width="500" height="120" rx="20" fill="#eceef2"/>
+  <text x="54" y="426" font-size="19" fill="#111111">Great. We open two intern roles in the new year.</text>
+  <text x="54" y="454" font-size="19" fill="#111111">Message me again on January 5 and I will send</text>
+  <text x="54" y="482" font-size="19" fill="#111111">you the posting before it goes public.</text>
+
+  <rect x="368" y="536" width="320" height="64" rx="20" fill="#2563eb"/>
+  <text x="390" y="576" font-size="19" fill="#ffffff">Will do. Thank you, Jordan!</text>
+
+  <rect x="32" y="680" width="656" height="52" rx="26" fill="#ffffff" stroke="#d0d5dd"/>
+  <text x="58" y="712" font-size="18" fill="#98a2b3">Write a message...</text>
+</svg>

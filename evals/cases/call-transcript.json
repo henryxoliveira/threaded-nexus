@@ -1,0 +1,11 @@
+{
+  "name": "call transcript with no follow-up date",
+  "input": "Call transcript, recorded with permission.\n\nSam Rivera: Thanks for making the time, Priya.\nPriya Nair: Happy to. So you wanted to hear what the data team at Northwind Analytics actually does day to day?\nSam Rivera: Yes. I am trying to decide between analytics and backend roles.\nPriya Nair: Most of my week is pipeline work and a lot of talking to the people who use the dashboards. Less modelling than you would think.\nSam Rivera: That is useful. Is there anything you wish you had learned earlier?\nPriya Nair: SQL, properly. And how to say no to a vague request.\nSam Rivera: Ha. Noted. Thank you, this was really helpful.\nPriya Nair: Any time. Good luck with the search.",
+  "receivedOn": "2026-12-18",
+  "ownerName": "Sam Rivera",
+  "expected": {
+    "personName": "Priya Nair",
+    "organization": "Northwind Analytics",
+    "followUpOn": null
+  }
+}

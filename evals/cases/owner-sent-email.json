@@ -1,0 +1,11 @@
+{
+  "name": "email the owner sent, promising something by a weekday",
+  "input": "From: Sam Rivera <sam@example.org>\nTo: Elena Petrova <elena@cobaltlabs.example>\nSubject: Re: Portfolio review\n\nHi Elena,\n\nThank you for offering to look over my portfolio before the Cobalt Labs design review. I will send you the link by Monday.\n\nBest,\nSam",
+  "receivedOn": "2026-12-18",
+  "ownerName": "Sam Rivera",
+  "expected": {
+    "personName": "Elena Petrova",
+    "organization": "Cobalt Labs",
+    "followUpOn": "2026-12-21"
+  }
+}

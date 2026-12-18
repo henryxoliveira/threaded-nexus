@@ -1,0 +1,11 @@
+{
+  "name": "screenshot of a chat, where bubble side says who spoke",
+  "image": "chat-screenshot.png",
+  "receivedOn": "2026-12-18",
+  "ownerName": "Sam Rivera",
+  "expected": {
+    "personName": "Jordan Ellis",
+    "organization": "Meridian Health",
+    "followUpOn": "2027-01-05"
+  }
+}

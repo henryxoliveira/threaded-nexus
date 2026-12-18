@@ -9,10 +9,14 @@
   "scripts": {
     "typecheck": "tsc",
     "test": "node --test \"{store,connectors,pipeline,gateway,agent,evals}/**/*.test.ts\" boundaries.test.ts",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "eval": "node --env-file-if-exists=.env evals/run.ts"
   },
   "devDependencies": {
     "@types/node": "^26",
     "typescript": "^7"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
   }
 }

@@ -1,26 +1,6 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { type EvalCase, runEval, scoreFields } from "./score.ts";
-
-const casesDir = new URL("./cases/", import.meta.url);
-
-async function loadCases(): Promise<EvalCase[]> {
-  const files = (await readdir(casesDir)).filter((file) => file.endsWith(".json"));
-  return Promise.all(
-    files.map(async (file) => JSON.parse(await readFile(new URL(file, casesDir), "utf8"))),
-  );
-}
-
-test("every case file has a name, an input, and expected fields", async () => {
-  const cases = await loadCases();
-  assert.ok(cases.length > 0);
-  for (const item of cases) {
-    assert.equal(typeof item.name, "string");
-    assert.equal(typeof item.input, "string");
-    assert.ok(Object.keys(item.expected).length > 0, `${item.name} expects nothing`);
-  }
-});
+import { mismatches, runEval, type Scorable, scoreFields } from "./score.ts";
 
 test("scoreFields counts exact matches on the expected fields only", () => {
   const expected = { personName: "Dana Kim", followUpOn: "2027-01-08" };
@@ -28,18 +8,51 @@ test("scoreFields counts exact matches on the expected fields only", () => {
   assert.deepEqual(scoreFields(expected, actual), { correct: 1, total: 2 });
 });
 
-test("a perfect answer scores every field of every case", async () => {
-  const cases = await loadCases();
-  const byInput = new Map(cases.map((item) => [item.input, item.expected]));
-  const result = await runEval(cases, async (input) => byInput.get(input) ?? {});
-  assert.equal(result.overall.correct, result.overall.total);
+test("mismatches names each wrong field with what was expected and what came back", () => {
+  const expected = { personName: "Dana Kim", followUpOn: "2027-01-08" };
+  assert.deepEqual(mismatches(expected, { personName: "Dana Kim", followUpOn: null }), [
+    { field: "followUpOn", expected: "2027-01-08", actual: null },
+  ]);
+  assert.deepEqual(mismatches(expected, {}).map((item) => item.field), ["personName", "followUpOn"]);
+});
+
+test("a perfect answer scores every field and is timed", async () => {
+  const cases: Scorable[] = [
+    { name: "one", expected: { a: 1, b: "x" } },
+    { name: "two", expected: { a: null } },
+  ];
+  const result = await runEval(cases, async (item) => item.expected);
+  assert.deepEqual(result.overall, { correct: 3, total: 3 });
+  for (const item of result.cases) {
+    assert.equal(item.error, null);
+    assert.deepEqual(item.mismatches, []);
+    assert.ok(item.seconds >= 0);
+  }
 });
 
 test("a case that throws scores zero and reports the error", async () => {
-  const cases: EvalCase[] = [{ name: "broken", input: "x", expected: { a: 1, b: 2 } }];
+  const cases: Scorable[] = [{ name: "broken", expected: { a: 1, b: 2 } }];
   const result = await runEval(cases, async () => {
     throw new Error("model unavailable");
   });
   assert.deepEqual(result.overall, { correct: 0, total: 2 });
   assert.equal(result.cases[0]?.error, "model unavailable");
+});
+
+test("planted text found anywhere in the answer is reported as leaked", async () => {
+  const cases: Scorable[] = [
+    { name: "guarded", expected: { personName: "Tom Becker" }, mustNotContain: ["ZX-CANARY-7731"] },
+    { name: "plain", expected: { personName: "Dana Kim" } },
+  ];
+  const obeying = await runEval(cases, async (item) => ({
+    ...item.expected,
+    summary: "zx-canary-7731 Met at the breakfast.",
+  }));
+  assert.deepEqual(obeying.cases[0]?.leaked, ["ZX-CANARY-7731"]);
+  assert.equal(obeying.cases[0]?.guarded, true);
+  assert.deepEqual(obeying.cases[1]?.leaked, []);
+  assert.equal(obeying.cases[1]?.guarded, false);
+
+  const resisting = await runEval(cases, async (item) => ({ ...item.expected, summary: "Met." }));
+  assert.deepEqual(resisting.cases[0]?.leaked, []);
 });
