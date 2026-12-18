@@ -1,4 +1,4 @@
-const technologies = ["Postgres", "Redis", "BullMQ", "A local LLM"];
+const technologies = ["Postgres", "Redis", "BullMQ", "An LLM"];
 
 export function Stack() {
   return (

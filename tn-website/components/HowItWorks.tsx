@@ -14,7 +14,7 @@ function ArchitectureDiagram() {
         <span className={arrow}>→</span>
         <div className={`${box} text-center`}>Append-only store</div>
         <span className={arrow}>→</span>
-        <div className={`${box} text-center`}>Local LLM</div>
+        <div className={`${box} text-center`}>LLM</div>
         <span className={arrow}>→</span>
         <div className={`${box} text-center`}>Tool Gateway</div>
         <span className={arrow}>→</span>
@@ -33,7 +33,7 @@ const steps = [
   },
   {
     title: "Thread",
-    body: "A worker normalizes each interaction into a common schema. A local model then builds one thread per person and per role, summarizes it, and surfaces follow-ups.",
+    body: "A worker normalizes each interaction into a common schema. A model then builds one thread per person and per role, summarizes it, and surfaces follow-ups.",
   },
   {
     title: "Approve",

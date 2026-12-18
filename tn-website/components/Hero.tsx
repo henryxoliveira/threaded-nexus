@@ -17,8 +17,7 @@ export function Hero() {
             Threaded Nexus is an always-on personal agent that runs on your
             own server. It gathers your professional conversations into one
             thread per person and per role, and proposes the next step.
-            Storage and inference stay on your hardware, and nothing runs
-            without your approval.
+            Nothing runs without your approval.
           </p>
         </div>
       </div>

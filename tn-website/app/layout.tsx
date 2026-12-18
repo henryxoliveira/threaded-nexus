@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Threaded Nexus",
   description:
-    "An always-on, self-hosted personal agent that keeps one thread per person and per role across your channels. Storage and inference stay on your hardware, and nothing runs without your approval.",
+    "An always-on, self-hosted personal agent that keeps one thread per person and per role across your channels. Nothing runs without your approval.",
   metadataBase: new URL("https://www.threadednexus.com"),
   icons: {
     icon: [
